@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Reto Matemático</title>
+<style>
+:root{--bg:#f4f7ff;--card:#fff;--ink:#18223a;--muted:#68738a;--primary:#635bff;--secondary:#00a88f;--danger:#ef5b68;--gold:#ffb72b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#eef1ff,#f7fbff);font-family:Arial,system-ui,sans-serif;color:var(--ink);min-height:100vh}
+button{font:inherit}.app{max-width:520px;margin:auto;min-height:100vh;padding:16px 14px 28px}.screen{display:none}.screen.active{display:block}
+.top{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 16px}.logo{font-size:22px;font-weight:900}.pill{background:#fff;padding:8px 11px;border-radius:20px;box-shadow:0 5px 18px #18223a12;font-weight:800}
+.hero{background:linear-gradient(145deg,#635bff,#8a5cff);color:white;border-radius:28px;padding:25px 21px;box-shadow:0 15px 35px #635bff38;margin-bottom:16px}.hero h1{font-size:32px;margin:4px 0 8px}.hero p{opacity:.9;line-height:1.45}.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 8px 25px #18223a12;margin-bottom:14px}
+h2{margin:5px 0 14px;font-size:21px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.btn{border:0;border-radius:16px;padding:15px 12px;background:#eef0ff;color:#343b70;font-weight:800;cursor:pointer;min-height:55px}.btn.primary{background:var(--primary);color:#fff}.btn.green{background:#e6faf6;color:#087f6d}.btn.gold{background:#fff4da;color:#8a5b00}.btn.dark{background:#202a43;color:#fff}.btn:active{transform:scale(.98)}
+.grade{font-size:16px}.grade b{display:block;font-size:22px;margin-bottom:3px}.menu{display:grid;gap:11px}.menu .btn{text-align:left;display:flex;justify-content:space-between;align-items:center}
+.question-card{margin-top:10px}.tag{display:inline-block;background:#eef0ff;color:#5049c8;border-radius:20px;padding:7px 10px;font-size:13px;font-weight:900}.q{font-size:24px;line-height:1.35;font-weight:900;margin:18px 0}.answers{display:grid;gap:10px}.ans{border:2px solid #e3e7f1;background:white;border-radius:15px;padding:15px;text-align:left;font-weight:700;cursor:pointer}.ans.correct{border-color:#1db88b;background:#e9faf5}.ans.wrong{border-color:#ef5b68;background:#fff0f1}.ans:disabled{cursor:default}
+.bar{height:10px;background:#e8ebf3;border-radius:20px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#635bff,#00b893);width:0%;transition:.3s}.stats{display:flex;justify-content:space-between;color:var(--muted);font-weight:800;font-size:14px}.feedback{padding:13px;border-radius:15px;margin-top:12px;line-height:1.45;font-weight:700}.ok{background:#e9faf5;color:#087f6d}.bad{background:#fff0f1;color:#a83240}.explain{margin-top:10px;font-weight:500;color:#44506a}
+.scorebig{text-align:center;font-size:42px;font-weight:900;margin:8px}.center{text-align:center}.medal{font-size:56px}.list{display:grid;gap:9px}.item{display:flex;justify-content:space-between;align-items:center;background:#f7f8fc;padding:13px;border-radius:14px}.muted{color:var(--muted)}.back{background:none;border:0;color:var(--primary);font-weight:900;padding:8px 0;cursor:pointer}.small{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="app">
+
+<section id="home" class="screen active">
+ <div class="top"><div class="logo">🧠 Reto Matemático</div><div class="pill">⭐ <span id="homeScore">0</span></div></div>
+ <div class="hero"><h1>¡Pon a prueba tu mente!</h1><p>Retos de razonamiento matemático para secundaria. Aprende, juega y supera tus propios récords.</p></div>
+ <div class="card"><h2>🎓 Elige tu grado</h2><div class="grid">
+  <button class="btn grade" onclick="chooseGrade(1)"><b>1.º</b>Secundaria</button>
+  <button class="btn grade" onclick="chooseGrade(2)"><b>2.º</b>Secundaria</button>
+  <button class="btn grade" onclick="chooseGrade(3)"><b>3.º</b>Secundaria</button>
+  <button class="btn grade" onclick="chooseGrade(4)"><b>4.º</b>Secundaria</button>
+  <button class="btn grade" onclick="chooseGrade(5)"><b>5.º</b>Secundaria</button>
+ </div></div>
+ <div class="card"><button class="btn gold" style="width:100%" onclick="showAchievements()">🏆 Mis logros</button></div>
+</section>
+
+<section id="menu" class="screen">
+ <button class="back" onclick="go('home')">← Volver</button>
+ <div class="card"><span class="tag">🎓 <span id="gradeTitle"></span></span><h2>¿Qué quieres jugar?</h2>
+ <div class="menu">
+  <button class="btn primary" onclick="startGame('reto')">🎯 Reto Matemático <span>→</span></button>
+  <button class="btn" onclick="startGame('patron')">🔢 Encuentra el patrón <span>→</span></button>
+  <button class="btn" onclick="startGame('logica')">🕵️ Detective lógico <span>→</span></button>
+  <button class="btn green" onclick="startGame('verdadero')">✅ Verdadero o falso <span>→</span></button>
+  <button class="btn dark" onclick="startGame('desafio')">👑 Desafío final <span>→</span></button>
+ </div></div>
+ <div class="card"><h2>📊 Tu progreso</h2><div class="stats"><span>Progreso</span><span id="progressText">0%</span></div><div class="bar"><div id="progressFill" class="fill"></div></div><p class="small">Las respuestas correctas aumentan tu progreso.</p></div>
+</section>
+
+<section id="game" class="screen">
+ <button class="back" onclick="go('menu')">← Salir del reto</button>
+ <div class="stats"><span id="gameType"></span><span id="gameCount"></span><span>⭐ <b id="gameScore">0</b></span></div>
+ <div class="bar" style="margin-top:10px"><div id="gameFill" class="fill"></div></div>
+ <div class="card question-card"><span class="tag" id="topic"></span><div class="q" id="question"></div><div class="answers" id="answers"></div><div id="feedback"></div><button id="nextBtn" class="btn primary" style="width:100%;margin-top:12px;display:none" onclick="next()">Siguiente →</button></div>
+</section>
+
+<section id="result" class="screen">
+ <div class="card center"><div class="medal" id="medal">🏆</div><h2>¡Reto terminado!</h2><div class="scorebig" id="finalScore">0</div><p id="resultText"></p></div>
+ <div class="card"><h2>📚 Qué aprendiste</h2><div class="list" id="resultTopics"></div></div>
+ <div class="grid"><button class="btn primary" onclick="restart()">🔄 Jugar otra vez</button><button class="btn" onclick="go('menu')">🏠 Menú</button></div>
+</section>
+
+<section id="achievements" class="screen">
+ <button class="back" onclick="go('home')">← Volver</button>
+ <div class="card"><h2>🏆 Mis logros</h2><div class="list" id="achList"></div></div>
+</section>
+</div>
+
+<script>
+const banks={
+1:[
+['Números','¿Qué número sigue? 3, 6, 9, 12, ?',['14','15','16','18'],1,'La secuencia aumenta de 3 en 3: 12 + 3 = 15.'],
+['Fracciones','¿Cuál es mayor?',['1/2','1/4','1/8','1/10'],0,'1/2 equivale a 0.50, mientras que las demás fracciones son menores.'],
+['Porcentajes','¿Cuál es el 10% de 80?',['4','6','8','10'],2,'10% significa dividir entre 10: 80 ÷ 10 = 8.'],
+['Lógica','Si todos los gatos son animales y Misu es un gato, entonces Misu es...',['una planta','un animal','un número','un pez'],1,'Si todos los gatos son animales y Misu es gato, necesariamente es un animal.'],
+['Geometría','Un rectángulo mide 6 cm por 4 cm. ¿Cuál es su área?',['10 cm²','20 cm²','24 cm²','28 cm²'],2,'Área = largo × ancho = 6 × 4 = 24 cm².'],
+['Operaciones','¿Cuánto es 18 - 6 × 2?',['24','12','6','10'],2,'Primero se multiplica: 6 × 2 = 12. Luego 18 - 12 = 6.'],
+['Patrones','¿Qué número falta? 2, 4, 8, 16, ?',['20','24','30','32'],3,'Cada número se multiplica por 2. Entonces 16 × 2 = 32.']
+],
+2:[
+['Patrones','¿Qué sigue? 5, 10, 20, 40, ?',['50','60','70','80'],3,'Cada término se multiplica por 2: 40 × 2 = 80.'],
+['Porcentajes','Una mochila cuesta S/100 y tiene 20% de descuento. ¿Cuánto pagas?',['S/20','S/70','S/80','S/90'],2,'20% de 100 es 20. Entonces 100 - 20 = 80.'],
+['Ecuaciones','Si x + 7 = 19, ¿cuánto vale x?',['10','11','12','13'],2,'Restamos 7 a ambos lados: x = 19 - 7 = 12.'],
+['Fracciones','¿Cuánto es 1/2 + 1/4?',['2/6','2/4','3/4','4/6'],2,'Convertimos 1/2 en 2/4. Entonces 2/4 + 1/4 = 3/4.'],
+['Proporcionalidad','Si 3 cuadernos cuestan S/18, ¿cuánto cuestan 5?',['S/24','S/30','S/36','S/40'],1,'Cada cuaderno cuesta 18 ÷ 3 = 6. Cinco cuestan 5 × 6 = 30.'],
+['Geometría','Un triángulo tiene ángulos de 50° y 60°. ¿Cuánto mide el tercero?',['60°','70°','80°','90°'],1,'Los ángulos de un triángulo suman 180°. 180 - 50 - 60 = 70°.']
+],
+3:[
+['Sucesiones','¿Qué número sigue? 2, 5, 10, 17, 26, ?',['35','36','37','38'],2,'Las diferencias son 3,5,7,9; sigue 11. Entonces 26 + 11 = 37.'],
+['Ecuaciones','Si 3x + 2 = 20, ¿cuánto vale x?',['4','5','6','7'],1,'3x = 18 y x = 6.'],
+['Porcentajes','Un precio de S/200 aumenta 15%. ¿Cuál es el nuevo precio?',['S/215','S/225','S/230','S/240'],2,'15% de 200 = 30. Entonces 200 + 30 = 230.'],
+['Probabilidad','Al lanzar un dado, ¿cuál es la probabilidad de obtener un número par?',['1/6','1/3','1/2','2/3'],2,'Hay 3 pares (2,4,6) entre 6 resultados: 3/6 = 1/2.'],
+['Geometría','¿Cuál es el perímetro de un cuadrado de lado 7 cm?',['14','21','28','49'],2,'Perímetro = 4 × lado = 4 × 7 = 28 cm.'],
+['Lógica','Si hoy es martes, ¿qué día será dentro de 10 días?',['Jueves','Viernes','Sábado','Domingo'],1,'10 días equivalen a 7 + 3. Martes + 3 = viernes.']
+],
+4:[
+['Funciones','Si f(x)=2x+3, ¿cuánto vale f(5)?',['10','11','12','13'],3,'Sustituimos x=5: 2(5)+3 = 13.'],
+['Probabilidad','Una bolsa tiene 3 bolas rojas y 2 azules. ¿Probabilidad de sacar una roja?',['2/5','3/5','1/2','3/2'],1,'Hay 3 rojas de 5 bolas: 3/5.'],
+['Álgebra','¿Qué valor de x satisface 2(x-3)=14?',['7','8','9','10'],3,'Dividimos entre 2: x - 3 = 7. Sumamos 3: x = 10.'],
+['Estadística','Los datos son 4, 7, 7, 8, 9. ¿Cuál es la mediana?',['4','7','7.5','8'],1,'Al estar ordenados, el valor central es 7.'],
+['Geometría','Un círculo tiene radio 3. Usando π≈3.14, ¿cuál es su área aproximada?',['9.42','18.84','28.26','37.68'],2,'Área = πr² = 3.14 × 9 = 28.26.'],
+['Razonamiento','Si 5 máquinas producen 5 piezas en 5 minutos, ¿cuántas piezas producen 10 máquinas en 5 minutos?',['5','10','15','20'],1,'Cada máquina produce una pieza en 5 minutos. 10 máquinas producen 10 piezas.']
+],
+5:[
+['Funciones','Si f(x)=x²-2x, ¿cuánto vale f(4)?',['6','8','10','12'],1,'f(4)=4²-2(4)=16-8=8.'],
+['Porcentajes','Un artículo de S/400 aumenta 10% y luego baja 10%. ¿Precio final?',['S/380','S/396','S/400','S/404'],1,'Sube a 440. El 10% de 440 es 44; 440-44=396.'],
+['Probabilidad','Se lanza una moneda dos veces. ¿Probabilidad de obtener dos caras?',['1/2','1/3','1/4','1/8'],2,'Los resultados posibles son CC, CS, SC, SS. Solo uno tiene dos caras: 1/4.'],
+['Álgebra','Si x+y=10 y x-y=4, ¿cuánto vale x?',['3','5','7','9'],2,'Sumamos las ecuaciones: 2x=14, por lo tanto x=7.'],
+['Sucesiones','¿Qué sigue? 1, 1, 2, 3, 5, 8, ?',['11','12','13','14'],2,'Cada término es la suma de los dos anteriores: 5+8=13.'],
+['Razonamiento','Un reloj marca las 3:00. ¿Qué ángulo forman las agujas?',['0°','45°','90°','180°'],2,'A las 3:00, el minutero está en 12 y la hora en 3: forman 90°.']
+]};
+
+let grade=1,mode='reto',qs=[],i=0,score=0,correct=0,usedTopics=[];
+let data=JSON.parse(localStorage.getItem('retoMatematico')||'{"score":0,"correct":0,"played":0,"ach":[]}');
+const achievements=[
+['🌟','Primer reto completado',()=>data.played>=1],
+['🔥','Racha de 5',()=>data.correct>=5],
+['🏆','100 puntos',()=>data.score>=100],
+['🔢','Maestro de los patrones',()=>data.correct>=3],
+['🧩','Detective matemático',()=>data.played>=3],
+['👑','Desafío final superado',()=>data.ach.includes('final')]
+];
+function save(){localStorage.setItem('retoMatematico',JSON.stringify(data));document.getElementById('homeScore').textContent=data.score}
+function go(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');save()}
+function chooseGrade(g){grade=g;document.getElementById('gradeTitle').textContent=g+'.º de secundaria';go('menu')}
+function startGame(m){
+ mode=m; i=0;score=0;correct=0;usedTopics=[];
+ let base=banks[grade];
+ if(m==='patron') base=base.filter(x=>x[0]==='Patrones'||x[0]==='Sucesiones');
+ if(m==='logica') base=base.filter(x=>x[0]==='Lógica'||x[0]==='Razonamiento');
+ if(m==='verdadero') base=base.map(x=>[x[0],x[1],['Verdadero','Falso'],x[3]%2===0?0:1,x[4]]);
+ qs=shuffle(base.length?base:base).slice(0,Math.min(6,base.length));
+ if(m==='desafio') qs=shuffle(banks[grade]).slice(0,6);
+ if(!qs.length) qs=shuffle(banks[grade]).slice(0,6);
+ go('game');renderQ();
+}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function renderQ(){
+ let x=qs[i];document.getElementById('gameType').textContent=({reto:'🎯 Reto',patron:'🔢 Patrón',logica:'🕵️ Lógica',verdadero:'✅ V/F',desafio:'👑 Desafío'})[mode];
+ document.getElementById('gameCount').textContent=(i+1)+'/'+qs.length;document.getElementById('gameScore').textContent=score;
+ document.getElementById('gameFill').style.width=(i/qs.length*100)+'%';document.getElementById('topic').textContent=x[0];
+ document.getElementById('question').textContent=x[1];document.getElementById('feedback').innerHTML='';document.getElementById('nextBtn').style.display='none';
+ const box=document.getElementById('answers');box.innerHTML='';
+ x[2].forEach((a,n)=>{let b=document.createElement('button');b.className='ans';b.textContent=String.fromCharCode(65+n)+') '+a;b.onclick=()=>answer(n,b);box.appendChild(b)});
+}
+function answer(n,b){
+ let x=qs[i], all=document.querySelectorAll('.ans');all.forEach(a=>a.disabled=true);
+ if(n===x[3]){b.classList.add('correct');score+=20;correct++;document.getElementById('feedback').innerHTML='<div class="feedback ok">✅ ¡Correcto! +20 puntos</div>'}
+ else{b.classList.add('wrong');all[x[3]].classList.add('correct');document.getElementById('feedback').innerHTML='<div class="feedback bad">❌ No te preocupes. <div class="explain">💡 '+x[4]+'</div></div>'}
+ usedTopics.push(x[0]);document.getElementById('gameScore').textContent=score;document.getElementById('nextBtn').style.display='block';
+ document.getElementById('nextBtn').textContent=i===qs.length-1?'Ver resultado 🏆':'Siguiente →';
+}
+function next(){i++;if(i>=qs.length)finish();else renderQ()}
+function finish(){
+ data.score+=score;data.correct+=correct;data.played++;
+ if(mode==='desafio'&&correct>=4&&!data.ach.includes('final'))data.ach.push('final');
+ save();go('result');document.getElementById('finalScore').textContent=score+' puntos';
+ document.getElementById('medal').textContent=score>=100?'🏆':score>=60?'🥇':'🎯';
+ document.getElementById('resultText').textContent=correct+' de '+qs.length+' respuestas correctas. '+(correct>=5?'¡Excelente razonamiento!':correct>=3?'¡Muy bien! Sigue practicando.':'¡Cada error es una oportunidad para aprender!');
+ let counts={};usedTopics.forEach(t=>counts[t]=(counts[t]||0)+1);
+ document.getElementById('resultTopics').innerHTML=Object.entries(counts).map(([t,n])=>'<div class="item"><b>'+t+'</b><span>'+n+' reto(s)</span></div>').join('');
+}
+function restart(){startGame(mode)}
+function showAchievements(){let html='';achievements.forEach((a,n)=>{let unlocked=a[2]();html+='<div class="item"><span>'+a[0]+' <b>'+a[1]+'</b></span><span>'+ (unlocked?'✅':'🔒')+'</span></div>'});document.getElementById('achList').innerHTML=html;go('achievements')}
+document.getElementById('progressText').textContent='0%';document.getElementById('progressFill').style.width='0%';save();
+</script>
+</body>
+</html>
